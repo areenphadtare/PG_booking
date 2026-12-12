@@ -1,211 +1,413 @@
-# PG Booking
+# 🏠 PG Booking – Smart PG Accommodation Marketplace
 
-A native Android marketplace for **Paying Guest (PG) accommodation**. Tenants discover and book beds, owners list and manage their properties and earnings, and admins verify owners and listings. Built with Kotlin, Jetpack Compose and Firebase.
+\<p align="center">   \<img src="[https://img.shields.io/badge/Platform-Android-green?style=for-the-badge&logo=android](https://img.shields.io/badge/Platform-Android-green?style=for-the-badge\&logo=android)" />   \<img src="[https://img.shields.io/badge/Language-Kotlin-purple?style=for-the-badge&logo=kotlin](https://img.shields.io/badge/Language-Kotlin-purple?style=for-the-badge\&logo=kotlin)" />   \<img src="[https://img.shields.io/badge/UI-Jetpack%20Compose-blue?style=for-the-badge](https://img.shields.io/badge/UI-Jetpack%20Compose-blue?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Backend-Firebase-orange?style=for-the-badge&logo=firebase](https://img.shields.io/badge/Backend-Firebase-orange?style=for-the-badge\&logo=firebase)" /> \</p>
 
-## Table of Contents
+\<p align="center">   \<b>Find Your Space. Book Your Stay. Live Better.\</b> \</p>
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Booking Flow](#booking-flow)
-- [Data Model](#data-model)
-- [Getting Started](#getting-started)
-- [Firestore Security Rules and Tests](#firestore-security-rules-and-tests)
-- [Configuration](#configuration)
-- [Known Limitations](#known-limitations)
-- [Contributing](#contributing)
+\<p align="center">
+&#x20; A modern Android application designed to simplify the process of discovering, managing and booking Paying Guest (PG) accommodations.
+\</p>
 
-## Features
+\<p align="center">
+&#x20; \<a href="[https://github.com/areenphadtare/PG_booking](https://github.com/areenphadtare/PG_booking)">Repository\</a> •
+&#x20; \<a href="#-features">Features\</a> •
+&#x20; \<a href="#-installation--setup">Installation\</a> •
+&#x20; \<a href="#-architecture">Architecture\</a>
+\</p>
 
-### Tenant
-- Sign in with Google (Firebase Authentication with Credential Manager)
-- Explore approved PGs with filters such as city and gender type (Boys, Girls, Co-living)
-- View property details: photos, amenities, house rules, rooms, beds and reviews
-- Save favourite properties
-- Book a bed by **instant booking** or **owner approval**, with a time-limited reservation
-- Checkout and payment, booking history and cancellation
-- Rate and review a property
-- In-app notifications
+---
 
-### Owner
-- Create an owner profile (business name, phone, city, UPI ID) and go through verification
-- Add and manage properties
-- Manage inventory: add rooms (Single, Twin or Triple sharing) with beds generated automatically, and set bed status (Available, Reserved, Occupied, Maintenance)
-- Approve or reject booking requests
-- Track earnings and commissions, and request payouts
+## 📌 About The Project
 
-### Admin
-- Admin console for verifying owners and approving, rejecting or suspending properties
-- Review bookings, payments and payout requests, and settle payouts
-- Configure the platform commission percentage and the reservation hold time
-- Seed a demo catalogue for testing
+**PG Booking** is a native Android marketplace that connects people searching for accommodation with PG property owners through a single platform.
 
-Users can switch between the Tenant and Owner roles from their profile. The UI adapts to the screen size, using a bottom navigation bar on phones and a navigation rail on wider screens.
+Finding reliable accommodation can be time-consuming, especially for students and working professionals moving to a new city. This application aims to make the process easier through property discovery, transparent booking workflows, inventory management and role-based access.
 
-## Tech Stack
+The platform provides three primary interfaces:
 
-| Area | Technology |
-| --- | --- |
-| Language | Kotlin |
-| UI | Jetpack Compose, Material 3, Navigation Compose |
-| Architecture | MVVM with repositories, `ViewModel` and `StateFlow` |
-| Backend | Firebase Authentication, Cloud Firestore |
-| Sign-in | AndroidX Credential Manager, Google ID |
-| Images | Coil |
-| Async | Kotlin Coroutines |
-| Build | Gradle (Kotlin DSL), version catalog, KSP, Secrets Gradle Plugin |
-| Testing | JUnit, Robolectric, Compose UI tests, Espresso, Firebase rules unit testing |
+- **Tenant:** Discover properties, explore rooms, reserve beds and manage bookings.
+- **Property Owner:** List properties, manage rooms and beds, handle booking requests and track earnings.
+- **Administrator:** Verify owners, approve property listings and manage platform operations.
 
-Android configuration: `minSdk 24`, `targetSdk 36`, `compileSdk 36`, Java 11.
+The application is developed using Kotlin, Jetpack Compose, Firebase Authentication and Cloud Firestore.
 
-## Project Structure
+## ✨ Features
 
+### 👤 1. Tenant Module
+
+- Google Sign-In using Firebase Authentication.
+- Explore approved PG accommodations.
+- Filter properties by city and accommodation type.
+- Browse property details, amenities, photos and reviews.
+- Save favourite properties.
+- Book beds through instant booking or owner approval.
+- Time-limited bed reservations.
+- Checkout and payment workflow.
+- Booking history and cancellation.
+- Rate and review properties.
+- In-app notifications.
+
+### 🏢 2. Property Owner Module
+
+- Create and manage owner profiles.
+- Submit owner details for verification.
+- Add and manage PG properties.
+- Create rooms with single, twin and triple-sharing options.
+- Automatically generate beds based on room configuration.
+- Track bed availability and status.
+- Approve or reject booking requests.
+- Monitor earnings and platform commissions.
+- Request payouts.
+
+### 🛡️ 3. Administrator Module
+
+- Verify property owners.
+- Approve, reject or suspend property listings.
+- Review bookings and payment records.
+- Manage payout requests.
+- Configure platform commission percentage.
+- Configure reservation hold duration.
+- Seed demo property listings for testing.
+
+### 📱 4. User Experience
+
+- Modern Material 3 interface.
+- Jetpack Compose UI components.
+- Responsive layouts for different screen sizes.
+- Bottom navigation on mobile devices.
+- Navigation rail on wider screens.
+- Role-based navigation and dashboards.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category                | Technologies                       |
+| ----------------------- | ---------------------------------- |
+| Programming Language    | Kotlin                             |
+| UI Framework            | Jetpack Compose                    |
+| Design System           | Material 3                         |
+| Architecture            | MVVM                               |
+| Navigation              | Navigation Compose                 |
+| Backend                 | Firebase                           |
+| Authentication          | Firebase Authentication            |
+| Database                | Cloud Firestore                    |
+| Image Loading           | Coil                               |
+| Asynchronous Operations | Kotlin Coroutines                  |
+| State Management        | StateFlow                          |
+| Dependency Management   | Gradle Kotlin DSL, Version Catalog |
+| Dependency Processing   | KSP                                |
+| Testing                 | JUnit, Robolectric, Espresso       |
+| Security Testing        | Firebase Rules Unit Testing        |
+
+---
+
+## 🏗️ Architecture
+
+The application follows the **Model-View-ViewModel (MVVM)** architecture with repository-based data management.
+
+```text
+                 PG BOOKING APP
+                       |
+          +------------+------------+
+          |            |            |
+        Tenant       Owner         Admin
+          |            |            |
+          +------------+------------+
+                       |
+                 UI Layer
+              Jetpack Compose
+                       |
+                 ViewModel
+              StateFlow / UiState
+                       |
+                Repository Layer
+                       |
+          +------------+------------+
+          |                         |
+    Firebase Auth              Firestore
+          |                         |
+          +------------+------------+
+                       |
+                  Cloud Backend
 ```
+
+### Project Structure
+
+```text
 PG_booking/
-├── app/src/main/java/com/example/
-│   ├── MainActivity.kt              # App entry, auth gate, role-based navigation
-│   ├── data/
-│   │   ├── model/PgModels.kt        # Entities, enums, catalogue and formatters
-│   │   └── repository/              # TenantRepository, OwnerAndAdminRepository, error handling
-│   └── ui/
-│       ├── auth/                    # Sign-in screen and helpers
-│       ├── tenant/                  # Explore, property detail, saved, bookings, checkout
-│       ├── owner/                   # Dashboard, properties, inventory, bookings, earnings
-│       ├── admin/                   # Admin console
-│       ├── shared/                  # Reusable components, profile screen
-│       ├── theme/                   # Colour, typography, theme
-│       └── viewmodel/               # MarketplaceViewModel, OwnerAdminViewModel, UiState
-├── app/src/test/                    # Unit and Robolectric tests
-├── app/src/androidTest/             # Instrumented tests
-├── firestore.rules                  # Firestore security rules
-├── firestore.test.js                # Security rules tests (Firebase emulator)
-├── firebase.json                    # Firebase and emulator configuration
-├── firebase-blueprint.json          # Firebase data blueprint
-├── public/assets/aistudio/          # 21-day development plan (PDF)
-└── gradle/libs.versions.toml        # Dependency version catalog
+│
+├── app/
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/example/
+│       │   │   ├── MainActivity.kt
+│       │   │   │
+│       │   │   ├── data/
+│       │   │   │   ├── model/
+│       │   │   │   └── repository/
+│       │   │   │
+│       │   │   └── ui/
+│       │   │       ├── auth/
+│       │   │       ├── tenant/
+│       │   │       ├── owner/
+│       │   │       ├── admin/
+│       │   │       ├── shared/
+│       │   │       ├── theme/
+│       │   │       └── viewmodel/
+│       │   │
+│       │   └── res/
+│       │
+│       ├── test/
+│       └── androidTest/
+│
+├── gradle/
+│   └── libs.versions.toml
+│
+├── firestore.rules
+├── firestore.test.js
+├── firebase.json
+├── firebase-blueprint.json
+├── .env.example
+├── build.gradle.kts
+└── README.md
 ```
 
-## Booking Flow
+---
 
-A booking moves through these statuses:
+## 🔄 Booking Workflow
 
-| Status | Meaning |
-| --- | --- |
-| `PENDING_APPROVAL` | Approval-type booking waiting for the owner |
-| `APPROVED_AWAITING_PAYMENT` | Owner approved; the tenant must pay to confirm |
-| `AWAITING_PAYMENT` | Instant booking; the bed is held while payment is completed |
-| `CONFIRMED` | Payment completed; the bed becomes occupied |
-| `REJECTED` | Owner declined the request |
-| `CANCELLED` | Cancelled by the tenant |
-| `EXPIRED` | The reservation window ran out |
+The application supports two booking approaches:
 
-The reservation hold time defaults to **15 minutes** and the platform commission to **10%**. Both can be changed by an admin.
+**1. Instant Booking**
 
-## Data Model
+Tenant selects an available bed → Reservation is created → Payment is completed → Booking is confirmed.
 
-Firestore collections:
+**2. Owner Approval Booking**
 
-- `users` (with a `favorites` subcollection), `ownerProfiles`, `admins`
-- `properties` (with `rooms`, `beds` and `reviews` subcollections)
-- `bookings`, `payments`, `commissionRecords`, `payoutRecords`
-- `notifications`
-- `platformConfig`
+Tenant submits booking request → Owner reviews request → Owner approves or rejects → Tenant completes payment → Booking is confirmed.
 
-## Getting Started
+### Booking Status Lifecycle
+
+| Status                      | Description                             |
+| --------------------------- | --------------------------------------- |
+| `PENDING_APPROVAL`          | Waiting for owner approval              |
+| `APPROVED_AWAITING_PAYMENT` | Owner approved the booking              |
+| `AWAITING_PAYMENT`          | Payment is pending                      |
+| `CONFIRMED`                 | Payment completed and booking confirmed |
+| `REJECTED`                  | Booking rejected by owner               |
+| `CANCELLED`                 | Booking cancelled                       |
+| `EXPIRED`                   | Reservation hold period expired         |
+
+**Default Configuration:**
+
+- Reservation hold time: 15 minutes.
+- Platform commission: 10%.
+
+Both settings can be configured through the Admin module.
+
+---
+
+## 🗄️ Database Design
+
+The application uses Firebase Cloud Firestore.
+
+### Main Collections
+
+| Collection          | Purpose                         |
+| ------------------- | ------------------------------- |
+| `users`             | Tenant and user information     |
+| `ownerProfiles`     | Property owner details          |
+| `admins`            | Administrator access            |
+| `properties`        | PG property information         |
+| `rooms`             | Room configurations             |
+| `beds`              | Individual bed inventory        |
+| `bookings`          | Booking transactions            |
+| `payments`          | Payment records                 |
+| `commissionRecords` | Platform commission information |
+| `payoutRecords`     | Owner payout requests           |
+| `notifications`     | Application notifications       |
+| `platformConfig`    | Platform settings               |
+
+Additional subcollections include favourites, reviews, rooms and beds.
+
+---
+
+## 🔐 Security Implementation
+
+Security is an important part of the application.
+
+Implemented security features include:
+
+- Firebase Authentication.
+- Role-based access control.
+- Firestore security rules.
+- Default-deny database access.
+- Field-level validation.
+- Restricted booking state transitions.
+- Protection against unauthorized booking modifications.
+- Admin-only operations for sensitive platform settings.
+
+### Firestore Rules Testing
+
+The project includes Firebase Rules Unit Testing.
+
+Run the following commands:
+
+```bash
+npm install --save-dev @firebase/rules-unit-testing firebase-tools
+
+npx firebase emulators:exec --only firestore "node --test firestore.test.js"
+```
+
+---
+
+## 🚀 Installation & Setup
 
 ### Prerequisites
 
-- Android Studio (recent stable release) with Android SDK 36
-- JDK 11 or later
-- A Firebase project with **Authentication** (Google provider) and **Cloud Firestore** enabled
-- Node.js, only if you want to run the Firestore rules tests
+Before running the application, install:
 
-### 1. Clone the repository
+- Android Studio.
+- Android SDK 36.
+- JDK 11 or later.
+- Firebase account.
+- Node.js (required for Firestore rules testing).
+
+### Step 1: Clone Repository
 
 ```bash
 git clone https://github.com/areenphadtare/PG_booking.git
+
 cd PG_booking
 ```
 
-### 2. Connect your Firebase project
+### Step 2: Firebase Configuration
 
-1. In the Firebase console, add an Android app with the package name `com.aistudio.pgbooking.vktmrx`, or change `applicationId` in `app/build.gradle.kts` to your own.
-2. Download `google-services.json` and place it in the `app/` directory.
-3. Add your SHA-1 and SHA-256 signing fingerprints to the Firebase Android app so Google sign-in works.
-4. Create a Firestore database and set its ID in `app/src/main/res/values/firebase_applet_config.xml` (`firestore_database_id`). Use the same ID in `firebase.json`.
-5. Deploy the security rules:
+1. Create a Firebase project.
+2. Register an Android application.
+3. Use the package name:
 
-   ```bash
-   firebase deploy --only firestore:rules
-   ```
+```text
+com.aistudio.pgbooking.vktmrx
+```
 
-### 3. Configure environment values
+4. Download `google-services.json`.
+5. Place the file inside the `app/` directory.
+6. Enable Google Authentication.
+7. Create a Cloud Firestore database.
+8. Configure SHA-1 and SHA-256 fingerprints for Google Sign-In.
 
-The build reads optional secrets from a `.env` file through the Secrets Gradle Plugin. Defaults come from `.env.example`.
+### Step 3: Environment Configuration
+
+Copy the example environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-`GEMINI_API_KEY` is commented out in the example file. Uncomment it and add a key only if you use Gemini features.
+Add your Gemini API key only if you use the corresponding Gemini functionality.
 
-### 4. Build and run
+Never commit API keys or Firebase credentials to GitHub.
 
-Open the project in Android Studio and run the `app` configuration on an emulator or device. From the command line:
+### Step 4: Deploy Firestore Rules
+
+```bash
+firebase deploy --only firestore:rules
+```
+
+### Step 5: Build the Application
 
 ```bash
 ./gradlew assembleDebug
+```
+
+### Step 6: Run the Application
+
+```bash
 ./gradlew installDebug
 ```
 
-### 5. Run the tests
+Alternatively, open the project in Android Studio and run it using an Android emulator or physical device.
+
+---
+
+## 🧪 Testing
+
+The project supports multiple testing approaches.
 
 ```bash
-./gradlew test                    # Unit and Robolectric tests
-./gradlew connectedAndroidTest    # Instrumented tests (device or emulator required)
-```
+# Unit and Robolectric tests
+./gradlew test
 
-## Firestore Security Rules and Tests
+# Instrumented Android tests
+./gradlew connectedAndroidTest
 
-`firestore.rules` is default-deny and applies:
-
-- Role-based access for tenants, owners and admins
-- Field-level validation on every entity (types, ranges, allowed keys)
-- Restricted state transitions, so an owner can approve or reject only pending bookings and a tenant can only pay or cancel their own booking
-- Protection for terminal booking states and for admin-only fields
-
-To run the rules tests against the Firestore emulator:
-
-```bash
-npm install --save-dev @firebase/rules-unit-testing firebase-tools
+# Firestore security rules tests
 npx firebase emulators:exec --only firestore "node --test firestore.test.js"
 ```
 
-The emulator is configured on `127.0.0.1:8085` in `firebase.json`.
+---
 
-## Configuration
+## 📊 GitHub Project Statistics
 
-| Setting | Where | Notes |
-| --- | --- | --- |
-| Firebase config | `app/google-services.json` | Not committed; add your own |
-| Firestore database ID | `app/src/main/res/values/firebase_applet_config.xml` | Must match `firebase.json` |
-| Optional API keys | `.env` | Loaded by the Secrets Gradle Plugin |
-| Release signing | `KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD` env vars | Needed only for release builds |
-| Commission and hold time | Admin console | Defaults: 10% and 15 minutes |
-| Admin accounts | `admins/{uid}` documents in Firestore | Admin access is also granted by a verified email check in `firestore.rules`; replace it with your own admin account before deploying |
+\<p align="center">   \<img src="[https://img.shields.io/github/stars/areenphadtare/PG_booking?style=for-the-badge&logo=github&label=Stars](https://img.shields.io/github/stars/areenphadtare/PG_booking?style=for-the-badge\&logo=github\&label=Stars)" />   \<img src="[https://img.shields.io/github/forks/areenphadtare/PG_booking?style=for-the-badge&logo=github&label=Forks](https://img.shields.io/github/forks/areenphadtare/PG_booking?style=for-the-badge\&logo=github\&label=Forks)" />   \<img src="[https://img.shields.io/github/issues/areenphadtare/PG_booking?style=for-the-badge&logo=github&label=Issues](https://img.shields.io/github/issues/areenphadtare/PG_booking?style=for-the-badge\&logo=github\&label=Issues)" /> \</p>
 
-## Known Limitations
+\<p align="center">   \<img src="[https://github-readme-stats.vercel.app/api/top-langs/?username=areenphadtare&repo=PG_booking&layout=compact&theme=tokyonight](https://github-readme-stats.vercel.app/api/top-langs/?username=areenphadtare\&repo=PG_booking\&layout=compact\&theme=tokyonight)" alt="Top Languages" /> \</p>
 
-- **Payments are simulated.** The checkout sheet is labelled "Test Mode Checkout". Payment records use Razorpay-style fields, but no live payment gateway is connected, so real payments should be verified server-side before production use.
-- Property images use bundled preset drawables rather than user uploads.
-- Several dependencies (Room, Retrofit, CameraX, location) are declared in the version catalog but not enabled in the app module.
+\<p align="center">
+&#x20; \<img src="[https://komarev.com/ghpvc/?username=areenphadtare&label=Repository%20Visitors&color=blue&style=flat](https://komarev.com/ghpvc/?username=areenphadtare\&label=Repository%20Visitors\&color=blue\&style=flat)" alt="Profile views" />
+\</p>
 
-## Contributing
+---
 
-1. Fork the repository and create a feature branch.
-2. Make your changes and run the tests.
-3. Open a pull request describing what changed and why.
+## 🛣️ Future Improvements
 
-## License
+The following are potential enhancements for future versions:
 
-No license file is included yet. Add one (for example MIT) before sharing or accepting contributions.
+- [ ] Integrate a live payment gateway with secure server-side verification.
+- [ ] Enable property owners to upload property images.
+- [ ] Add location-based property discovery.
+- [ ] Integrate Google Maps.
+- [ ] Add advanced search and recommendation functionality.
+- [ ] Introduce real-time chat between tenants and property owners.
+- [ ] Improve booking analytics and reporting.
+- [ ] Add push notification support.
+- [ ] Enhance automated testing and CI/CD.
+
+---
+
+## ⚠️ Current Limitations
+
+- Payments currently operate in test mode; no live payment gateway is connected.
+- Property images currently use bundled preset drawables rather than user uploads.
+- Some dependencies listed in the version catalog are not enabled in the application module.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions and improvements are welcome!
+
+1. Fork the repository.
+2. Create a new branch.
+3. Make your changes.
+4. Run the available tests.
+5. Submit a Pull Request.
+
+---
+
+## 👨‍💻 Developer
+
+**Areen Phadtare**
+
+- GitHub: [@areenphadtare](https://github.com/areenphadtare)
+- Project: [PG Booking](https://github.com/areenphadtare/PG_booking)
+
+If you find this project useful, consider giving it a ⭐ on GitHub.
+
+---
+
+\<p align="center">
+&#x20; \<b>Built with ❤️ using Kotlin, Jetpack Compose and Firebase.\</b>
+\</p>
